@@ -12,12 +12,12 @@ This project evaluates whether wearable inertial sensor snapshots can distinguis
 
 | Folder | Contents |
 | --- | --- |
-| `reports/` | Final deliverables: `Automated Physical Therapy Posture Classification Using Wearable Sensor Data.docx` (IEEE paper) and `Final_Project_Report_Illustrated.docx` (illustrated full report) |
+| `reports/` | Final deliverables: `Automated Physical Therapy Posture Classification Using Wearable Sensor Data.docx` (IEEE paper), `Group1_Final_Report.docx` (illustrated full report), and `Literature Review.docx` |
 | `code/` | Data preparation, nested/repeated model evaluation, follow-up experiments, and report generation scripts |
 | `data/` | Raw (`Rehab_Sensor_Data.csv`), cleaned (`Rehab_Sensor_Data_Cleaned.csv`), and feature-engineered (`Rehab_Sensor_Data_Features_Engineered.csv`) datasets, plus `About Dataset.md` |
 | `figures/` | Evaluation plots (`class_distribution.png`, `model_comparison.png`, `random_forest_confusion_matrix.png`) and exploratory/methodology figures in `figures/figures/` |
 | `results/` | Saved evaluation outputs (`metrics.json`, `accuracy_check.json`, `out_of_fold_predictions.csv`, `retry_posture_metrics.json`, `boost_posture_metrics.json`) |
-| `references/` | IEEE US Letter template, literature review (`Literature Review.docx`), benchmark table, and `historical_metrics.json` |
+| `references/` | IEEE US Letter template (`IEEE_Template_US_Letter.docx`), benchmark table (`Literature_Review_Benchmark_Table.csv`), and `historical_metrics.json` |
 
 ## Key Results
 
