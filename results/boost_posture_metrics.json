@@ -1,0 +1,1093 @@
+{
+  "sklearn_version": "1.8.0",
+  "seed": 42,
+  "labels": [
+    "Optimal",
+    "Slight Deviation",
+    "Deviation"
+  ],
+  "n_rows": 500,
+  "class_counts": [
+    181,
+    154,
+    165
+  ],
+  "majority_nested": {
+    "accuracy": 0.362,
+    "weighted_f1": 0.1924287812041116,
+    "deviation_recall": 0.0,
+    "confusion_matrix": [
+      [
+        362,
+        0,
+        0
+      ],
+      [
+        308,
+        0,
+        0
+      ],
+      [
+        330,
+        0,
+        0
+      ]
+    ]
+  },
+  "nested_protocol": "Two repeats of stratified five-fold CV with stratified three-fold tuning per outer fold",
+  "holdout_protocol": "Historical 80/20 partition, with independent train-only tuning. Exploratory; reused across project iterations.",
+  "inputs": {
+    "raw": {
+      "file": "Rehab_Sensor_Data.csv",
+      "sha256": "20aefdac4876f07941827e55c49b067c9b9b06883ebf1a2632d71690e3e58113"
+    },
+    "engineered": {
+      "file": "Rehab_Sensor_Data_Features_Engineered.csv",
+      "sha256": "321d51f09d795a0bf88f7648eb59dd6e7668b7a3e83d8539ed93cf4f2834a65a"
+    }
+  },
+  "datasets": {
+    "raw": {
+      "predictors": [
+        "Age (yrs)",
+        "Gender",
+        "Height (cm)",
+        "Weight (kg)",
+        "BMI (kg/m\u00b2)",
+        "Obesity_Class",
+        "Body_Fat_%",
+        "Waist_Circumference (cm)",
+        "Rehab_Week",
+        "Sensor_ID",
+        "Body_Segment",
+        "Quaternion_w",
+        "Quaternion_x",
+        "Quaternion_y",
+        "Quaternion_z",
+        "Gyro_X (\u00b0/s)",
+        "Gyro_Y (\u00b0/s)",
+        "Gyro_Z (\u00b0/s)",
+        "Accel_X (m/s\u00b2)",
+        "Accel_Y (m/s\u00b2)",
+        "Accel_Z (m/s\u00b2)",
+        "Joint_Angle (\u00b0)",
+        "Angular_Velocity (\u00b0/s)",
+        "Stride_Time (s)",
+        "Step_Length (cm)",
+        "Motion_Smoothness (Jerk, m/s\u00b3)",
+        "Energy_Expenditure (kJ)"
+      ],
+      "models": {
+        "AdaBoost": {
+          "nested": {
+            "accuracy": 0.338,
+            "weighted_f1": 0.33338889093922314,
+            "deviation_recall": 0.27629870129870127,
+            "confusion_matrix": [
+              [
+                162,
+                91,
+                109
+              ],
+              [
+                135,
+                89,
+                84
+              ],
+              [
+                156,
+                87,
+                87
+              ]
+            ]
+          },
+          "holdout": {
+            "accuracy": 0.3,
+            "weighted_f1": 0.28352711621233856,
+            "deviation_recall": 0.19990224828934505,
+            "confusion_matrix": [
+              [
+                17,
+                8,
+                11
+              ],
+              [
+                14,
+                3,
+                14
+              ],
+              [
+                15,
+                8,
+                10
+              ]
+            ],
+            "settings": {
+              "model__estimator": "DecisionTreeClassifier(max_depth=3, min_samples_leaf=8, random_state=42)",
+              "model__learning_rate": 0.2,
+              "model__n_estimators": 25,
+              "select": "SelectPercentile(percentile=65)"
+            }
+          },
+          "folds": [
+            {
+              "fold": 1,
+              "accuracy": 0.32,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=3, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.2,
+                "model__n_estimators": 25,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 2,
+              "accuracy": 0.29,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.6,
+                "model__n_estimators": 25,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 3,
+              "accuracy": 0.35,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.2,
+                "model__n_estimators": 25,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 4,
+              "accuracy": 0.4,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=3, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.6,
+                "model__n_estimators": 60,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 5,
+              "accuracy": 0.33,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.6,
+                "model__n_estimators": 120,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 6,
+              "accuracy": 0.38,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 60,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 7,
+              "accuracy": 0.3,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 120,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 8,
+              "accuracy": 0.31,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.05,
+                "model__n_estimators": 120,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 9,
+              "accuracy": 0.33,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.05,
+                "model__n_estimators": 25,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 10,
+              "accuracy": 0.37,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 60,
+                "select": "passthrough"
+              }
+            }
+          ]
+        },
+        "Gradient Boosting": {
+          "nested": {
+            "accuracy": 0.346,
+            "weighted_f1": 0.3417956860483854,
+            "deviation_recall": 0.28820346320346324,
+            "confusion_matrix": [
+              [
+                161,
+                92,
+                109
+              ],
+              [
+                128,
+                73,
+                107
+              ],
+              [
+                129,
+                89,
+                112
+              ]
+            ]
+          },
+          "holdout": {
+            "accuracy": 0.37,
+            "weighted_f1": 0.3629948047595106,
+            "deviation_recall": 0.29472140762463345,
+            "confusion_matrix": [
+              [
+                18,
+                8,
+                10
+              ],
+              [
+                11,
+                7,
+                13
+              ],
+              [
+                13,
+                8,
+                12
+              ]
+            ],
+            "settings": {
+              "model__learning_rate": 0.1,
+              "model__max_depth": 2,
+              "model__min_samples_leaf": 20,
+              "model__n_estimators": 35,
+              "model__subsample": 0.7,
+              "select": "SelectPercentile(percentile=65)"
+            }
+          },
+          "folds": [
+            {
+              "fold": 1,
+              "accuracy": 0.36,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 125,
+                "model__subsample": 1.0,
+                "select": "SelectPercentile(percentile=35)"
+              }
+            },
+            {
+              "fold": 2,
+              "accuracy": 0.34,
+              "settings": {
+                "model__learning_rate": 0.25,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 35,
+                "model__subsample": 1.0,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 3,
+              "accuracy": 0.32,
+              "settings": {
+                "model__learning_rate": 0.03,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 20,
+                "model__n_estimators": 75,
+                "model__subsample": 0.7,
+                "select": "SelectPercentile(percentile=35)"
+              }
+            },
+            {
+              "fold": 4,
+              "accuracy": 0.33,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 2,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 35,
+                "model__subsample": 0.7,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 5,
+              "accuracy": 0.35,
+              "settings": {
+                "model__learning_rate": 0.25,
+                "model__max_depth": 2,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 125,
+                "model__subsample": 0.7,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 6,
+              "accuracy": 0.3,
+              "settings": {
+                "model__learning_rate": 0.25,
+                "model__max_depth": 2,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 125,
+                "model__subsample": 0.7,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 7,
+              "accuracy": 0.34,
+              "settings": {
+                "model__learning_rate": 0.25,
+                "model__max_depth": 2,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 125,
+                "model__subsample": 0.7,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 8,
+              "accuracy": 0.36,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 3,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 35,
+                "model__subsample": 0.7,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 9,
+              "accuracy": 0.41,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 2,
+                "model__min_samples_leaf": 20,
+                "model__n_estimators": 125,
+                "model__subsample": 1.0,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 10,
+              "accuracy": 0.35,
+              "settings": {
+                "model__learning_rate": 0.03,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 75,
+                "model__subsample": 1.0,
+                "select": "passthrough"
+              }
+            }
+          ]
+        },
+        "Histogram Gradient Boosting": {
+          "nested": {
+            "accuracy": 0.354,
+            "weighted_f1": 0.35167444166794865,
+            "deviation_recall": 0.3176406926406926,
+            "confusion_matrix": [
+              [
+                150,
+                97,
+                115
+              ],
+              [
+                112,
+                79,
+                117
+              ],
+              [
+                118,
+                87,
+                125
+              ]
+            ]
+          },
+          "holdout": {
+            "accuracy": 0.38,
+            "weighted_f1": 0.37543654143077715,
+            "deviation_recall": 0.29472140762463345,
+            "confusion_matrix": [
+              [
+                19,
+                8,
+                9
+              ],
+              [
+                11,
+                7,
+                13
+              ],
+              [
+                9,
+                12,
+                12
+              ]
+            ],
+            "settings": {
+              "model__l2_regularization": 0.5,
+              "model__learning_rate": 0.25,
+              "model__max_iter": 125,
+              "model__max_leaf_nodes": 7,
+              "model__min_samples_leaf": 10,
+              "select": "passthrough"
+            }
+          },
+          "folds": [
+            {
+              "fold": 1,
+              "accuracy": 0.39,
+              "settings": {
+                "model__l2_regularization": 0.5,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 75,
+                "model__max_leaf_nodes": 3,
+                "model__min_samples_leaf": 10,
+                "select": "SelectPercentile(percentile=35)"
+              }
+            },
+            {
+              "fold": 2,
+              "accuracy": 0.4,
+              "settings": {}
+            },
+            {
+              "fold": 3,
+              "accuracy": 0.41,
+              "settings": {}
+            },
+            {
+              "fold": 4,
+              "accuracy": 0.26,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.03,
+                "model__max_iter": 125,
+                "model__max_leaf_nodes": 15,
+                "model__min_samples_leaf": 10,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 5,
+              "accuracy": 0.35,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.1,
+                "model__max_iter": 125,
+                "model__max_leaf_nodes": 7,
+                "model__min_samples_leaf": 25,
+                "select": "SelectPercentile(percentile=35)"
+              }
+            },
+            {
+              "fold": 6,
+              "accuracy": 0.3,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.1,
+                "model__max_iter": 35,
+                "model__max_leaf_nodes": 3,
+                "model__min_samples_leaf": 25,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 7,
+              "accuracy": 0.31,
+              "settings": {}
+            },
+            {
+              "fold": 8,
+              "accuracy": 0.34,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.03,
+                "model__max_iter": 125,
+                "model__max_leaf_nodes": 15,
+                "model__min_samples_leaf": 45,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 9,
+              "accuracy": 0.45,
+              "settings": {
+                "model__l2_regularization": 0.5,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 125,
+                "model__max_leaf_nodes": 3,
+                "model__min_samples_leaf": 25,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 10,
+              "accuracy": 0.33,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.1,
+                "model__max_iter": 75,
+                "model__max_leaf_nodes": 7,
+                "model__min_samples_leaf": 10,
+                "select": "SelectPercentile(percentile=35)"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "engineered": {
+      "predictors": [
+        "age_yrs",
+        "gender",
+        "height_cm",
+        "weight_kg",
+        "bmi",
+        "obesity_class",
+        "body_fat_pct",
+        "waist_circ_cm",
+        "rehab_week",
+        "sensor_id",
+        "body_segment",
+        "quat_w",
+        "quat_x",
+        "quat_y",
+        "quat_z",
+        "gyro_x_deg_s",
+        "gyro_y_deg_s",
+        "gyro_z_deg_s",
+        "accel_x_m_s2",
+        "accel_y_m_s2",
+        "accel_z_m_s2",
+        "joint_angle_deg",
+        "angular_velocity_deg_s",
+        "stride_time_s",
+        "step_length_cm",
+        "jerk_m_s3",
+        "energy_expenditure_kj",
+        "accel_magnitude_m_s2",
+        "gyro_magnitude_deg_s",
+        "gait_speed_cm_s",
+        "posture_stability_index",
+        "normalized_jerk",
+        "kinetic_energy_proxy",
+        "euler_roll_deg",
+        "euler_pitch_deg",
+        "euler_yaw_deg"
+      ],
+      "models": {
+        "AdaBoost": {
+          "nested": {
+            "accuracy": 0.374,
+            "weighted_f1": 0.37252328228472553,
+            "deviation_recall": 0.33495670995671,
+            "confusion_matrix": [
+              [
+                160,
+                93,
+                109
+              ],
+              [
+                108,
+                99,
+                101
+              ],
+              [
+                131,
+                84,
+                115
+              ]
+            ]
+          },
+          "holdout": {
+            "accuracy": 0.41,
+            "weighted_f1": 0.4099623375378336,
+            "deviation_recall": 0.37438905180840665,
+            "confusion_matrix": [
+              [
+                17,
+                11,
+                8
+              ],
+              [
+                13,
+                11,
+                7
+              ],
+              [
+                10,
+                10,
+                13
+              ]
+            ],
+            "settings": {
+              "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+              "model__learning_rate": 1.0,
+              "model__n_estimators": 120,
+              "select": "passthrough"
+            }
+          },
+          "folds": [
+            {
+              "fold": 1,
+              "accuracy": 0.38,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 60,
+                "select": "SelectPercentile(percentile=35)"
+              }
+            },
+            {
+              "fold": 2,
+              "accuracy": 0.31,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 60,
+                "select": "SelectPercentile(percentile=35)"
+              }
+            },
+            {
+              "fold": 3,
+              "accuracy": 0.4,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 120,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 4,
+              "accuracy": 0.35,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=3, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.6,
+                "model__n_estimators": 60,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 5,
+              "accuracy": 0.42,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 60,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 6,
+              "accuracy": 0.39,
+              "settings": {}
+            },
+            {
+              "fold": 7,
+              "accuracy": 0.36,
+              "settings": {}
+            },
+            {
+              "fold": 8,
+              "accuracy": 0.37,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=2, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 1.0,
+                "model__n_estimators": 120,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 9,
+              "accuracy": 0.38,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.6,
+                "model__n_estimators": 25,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 10,
+              "accuracy": 0.38,
+              "settings": {
+                "model__estimator": "DecisionTreeClassifier(max_depth=1, min_samples_leaf=8, random_state=42)",
+                "model__learning_rate": 0.6,
+                "model__n_estimators": 25,
+                "select": "passthrough"
+              }
+            }
+          ]
+        },
+        "Gradient Boosting": {
+          "nested": {
+            "accuracy": 0.357,
+            "weighted_f1": 0.35260039112842695,
+            "deviation_recall": 0.29664502164502166,
+            "confusion_matrix": [
+              [
+                167,
+                88,
+                107
+              ],
+              [
+                140,
+                81,
+                87
+              ],
+              [
+                137,
+                84,
+                109
+              ]
+            ]
+          },
+          "holdout": {
+            "accuracy": 0.44,
+            "weighted_f1": 0.4385987143414594,
+            "deviation_recall": 0.4046920821114369,
+            "confusion_matrix": [
+              [
+                18,
+                5,
+                13
+              ],
+              [
+                12,
+                11,
+                8
+              ],
+              [
+                7,
+                11,
+                15
+              ]
+            ],
+            "settings": {
+              "model__learning_rate": 0.1,
+              "model__max_depth": 2,
+              "model__min_samples_leaf": 20,
+              "model__n_estimators": 125,
+              "model__subsample": 1.0,
+              "select": "SelectPercentile(percentile=65)"
+            }
+          },
+          "folds": [
+            {
+              "fold": 1,
+              "accuracy": 0.33,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 75,
+                "model__subsample": 0.7,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 2,
+              "accuracy": 0.29,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 20,
+                "model__n_estimators": 75,
+                "model__subsample": 1.0,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 3,
+              "accuracy": 0.43,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 20,
+                "model__n_estimators": 35,
+                "model__subsample": 0.7,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 4,
+              "accuracy": 0.35,
+              "settings": {
+                "model__learning_rate": 0.25,
+                "model__max_depth": 3,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 125,
+                "model__subsample": 0.7,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 5,
+              "accuracy": 0.38,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 2,
+                "model__min_samples_leaf": 20,
+                "model__n_estimators": 125,
+                "model__subsample": 1.0,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 6,
+              "accuracy": 0.37,
+              "settings": {
+                "model__learning_rate": 0.25,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 35,
+                "model__subsample": 1.0,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 7,
+              "accuracy": 0.39,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 2,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 35,
+                "model__subsample": 0.7,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 8,
+              "accuracy": 0.33,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 3,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 75,
+                "model__subsample": 0.7,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 9,
+              "accuracy": 0.36,
+              "settings": {
+                "model__learning_rate": 0.1,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 20,
+                "model__n_estimators": 75,
+                "model__subsample": 1.0,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 10,
+              "accuracy": 0.34,
+              "settings": {
+                "model__learning_rate": 0.03,
+                "model__max_depth": 1,
+                "model__min_samples_leaf": 8,
+                "model__n_estimators": 75,
+                "model__subsample": 1.0,
+                "select": "passthrough"
+              }
+            }
+          ]
+        },
+        "Histogram Gradient Boosting": {
+          "nested": {
+            "accuracy": 0.364,
+            "weighted_f1": 0.3626754324868403,
+            "deviation_recall": 0.3254329004329004,
+            "confusion_matrix": [
+              [
+                156,
+                95,
+                111
+              ],
+              [
+                116,
+                95,
+                97
+              ],
+              [
+                121,
+                96,
+                113
+              ]
+            ]
+          },
+          "holdout": {
+            "accuracy": 0.46,
+            "weighted_f1": 0.4551355661881978,
+            "deviation_recall": 0.3885630498533724,
+            "confusion_matrix": [
+              [
+                21,
+                8,
+                7
+              ],
+              [
+                10,
+                10,
+                11
+              ],
+              [
+                10,
+                8,
+                15
+              ]
+            ],
+            "settings": {}
+          },
+          "folds": [
+            {
+              "fold": 1,
+              "accuracy": 0.34,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.1,
+                "model__max_iter": 35,
+                "model__max_leaf_nodes": 3,
+                "model__min_samples_leaf": 25,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 2,
+              "accuracy": 0.31,
+              "settings": {
+                "model__l2_regularization": 3.0,
+                "model__learning_rate": 0.03,
+                "model__max_iter": 75,
+                "model__max_leaf_nodes": 3,
+                "model__min_samples_leaf": 10,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 3,
+              "accuracy": 0.39,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 75,
+                "model__max_leaf_nodes": 7,
+                "model__min_samples_leaf": 45,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 4,
+              "accuracy": 0.41,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 75,
+                "model__max_leaf_nodes": 7,
+                "model__min_samples_leaf": 45,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 5,
+              "accuracy": 0.36,
+              "settings": {
+                "model__l2_regularization": 0.5,
+                "model__learning_rate": 0.1,
+                "model__max_iter": 35,
+                "model__max_leaf_nodes": 15,
+                "model__min_samples_leaf": 10,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 6,
+              "accuracy": 0.33,
+              "settings": {}
+            },
+            {
+              "fold": 7,
+              "accuracy": 0.37,
+              "settings": {
+                "model__l2_regularization": 0.5,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 125,
+                "model__max_leaf_nodes": 3,
+                "model__min_samples_leaf": 25,
+                "select": "SelectPercentile(percentile=65)"
+              }
+            },
+            {
+              "fold": 8,
+              "accuracy": 0.34,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 75,
+                "model__max_leaf_nodes": 7,
+                "model__min_samples_leaf": 45,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 9,
+              "accuracy": 0.45,
+              "settings": {
+                "model__l2_regularization": 0.0,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 75,
+                "model__max_leaf_nodes": 7,
+                "model__min_samples_leaf": 45,
+                "select": "passthrough"
+              }
+            },
+            {
+              "fold": 10,
+              "accuracy": 0.34,
+              "settings": {
+                "model__l2_regularization": 0.5,
+                "model__learning_rate": 0.25,
+                "model__max_iter": 125,
+                "model__max_leaf_nodes": 7,
+                "model__min_samples_leaf": 10,
+                "select": "passthrough"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

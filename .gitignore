@@ -1,0 +1,17 @@
+# Archived / redundant / sensitive files
+archive/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,454 @@
+{
+  "samples": 500,
+  "class_labels": [
+    "Optimal",
+    "Slight Deviation",
+    "Deviation"
+  ],
+  "class_counts": [
+    181,
+    154,
+    165
+  ],
+  "sklearn_version": "1.8.0",
+  "seed": 42,
+  "majority": {
+    "accuracy": 0.362,
+    "weighted_f1": 0.1924287812041116,
+    "deviation_recall": 0.0,
+    "class_recall": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "models": {
+    "Random Forest": {
+      "fixed": {
+        "accuracy": 0.366,
+        "weighted_f1": 0.36426480869154465,
+        "deviation_recall": 0.34545454545454546,
+        "class_recall": [
+          0.39779005524861877,
+          0.2727272727272727,
+          0.41818181818181815
+        ]
+      },
+      "tuned": {
+        "accuracy": 0.356,
+        "weighted_f1": 0.3525286518134619,
+        "deviation_recall": 0.30865800865800863,
+        "class_recall": [
+          0.43646408839779005,
+          0.2597402597402597,
+          0.3575757575757576
+        ]
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "settings": {
+            "max_depth": null,
+            "max_features": 0.5,
+            "min_samples_leaf": 3,
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.39999999999999997,
+          "fixed_accuracy": 0.39,
+          "tuned_accuracy": 0.41
+        },
+        {
+          "fold": 2,
+          "settings": {
+            "max_depth": null,
+            "max_features": 0.5,
+            "min_samples_leaf": 1,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.44499999999999995,
+          "fixed_accuracy": 0.28,
+          "tuned_accuracy": 0.23
+        },
+        {
+          "fold": 3,
+          "settings": {
+            "max_depth": 6,
+            "max_features": "sqrt",
+            "min_samples_leaf": 3,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.36250000000000004,
+          "fixed_accuracy": 0.37,
+          "tuned_accuracy": 0.42
+        },
+        {
+          "fold": 4,
+          "settings": {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 3,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.365,
+          "fixed_accuracy": 0.36,
+          "tuned_accuracy": 0.36
+        },
+        {
+          "fold": 5,
+          "settings": {
+            "max_depth": 6,
+            "max_features": "sqrt",
+            "min_samples_leaf": 1,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.41500000000000004,
+          "fixed_accuracy": 0.43,
+          "tuned_accuracy": 0.36
+        }
+      ]
+    },
+    "SVM (RBF)": {
+      "fixed": {
+        "accuracy": 0.36,
+        "weighted_f1": 0.3596047701149425,
+        "deviation_recall": 0.33614718614718614,
+        "class_recall": [
+          0.39779005524861877,
+          0.2662337662337662,
+          0.40606060606060607
+        ]
+      },
+      "tuned": {
+        "accuracy": 0.298,
+        "weighted_f1": 0.2984643721228064,
+        "deviation_recall": 0.3028138528138528,
+        "class_recall": [
+          0.287292817679558,
+          0.2662337662337662,
+          0.3393939393939394
+        ]
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "settings": {
+            "C": 5,
+            "gamma": 0.005,
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.38,
+          "fixed_accuracy": 0.4,
+          "tuned_accuracy": 0.33
+        },
+        {
+          "fold": 2,
+          "settings": {
+            "C": 0.5,
+            "gamma": "scale",
+            "feature_set": "all"
+          },
+          "inner_accuracy": 0.40249999999999997,
+          "fixed_accuracy": 0.34,
+          "tuned_accuracy": 0.31
+        },
+        {
+          "fold": 3,
+          "settings": {
+            "C": 0.5,
+            "gamma": 0.005,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.35749999999999993,
+          "fixed_accuracy": 0.37,
+          "tuned_accuracy": 0.28
+        },
+        {
+          "fold": 4,
+          "settings": {
+            "C": 0.5,
+            "gamma": 0.005,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.3725,
+          "fixed_accuracy": 0.3,
+          "tuned_accuracy": 0.28
+        },
+        {
+          "fold": 5,
+          "settings": {
+            "C": 20,
+            "gamma": 0.005,
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.4,
+          "fixed_accuracy": 0.39,
+          "tuned_accuracy": 0.29
+        }
+      ]
+    },
+    "k-NN": {
+      "fixed": {
+        "accuracy": 0.346,
+        "weighted_f1": 0.34533528640190453,
+        "deviation_recall": 0.32532467532467535,
+        "class_recall": [
+          0.3812154696132597,
+          0.3051948051948052,
+          0.34545454545454546
+        ]
+      },
+      "tuned": {
+        "accuracy": 0.352,
+        "weighted_f1": 0.3475112633148472,
+        "deviation_recall": 0.29004329004329005,
+        "class_recall": [
+          0.4585635359116022,
+          0.24675324675324675,
+          0.3333333333333333
+        ]
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "settings": {
+            "n_neighbors": 61,
+            "p": 1,
+            "weights": "uniform",
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.4025,
+          "fixed_accuracy": 0.37,
+          "tuned_accuracy": 0.37
+        },
+        {
+          "fold": 2,
+          "settings": {
+            "n_neighbors": 61,
+            "p": 2,
+            "weights": "uniform",
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.39749999999999996,
+          "fixed_accuracy": 0.34,
+          "tuned_accuracy": 0.35
+        },
+        {
+          "fold": 3,
+          "settings": {
+            "n_neighbors": 5,
+            "p": 2,
+            "weights": "distance",
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.38750000000000007,
+          "fixed_accuracy": 0.36,
+          "tuned_accuracy": 0.34
+        },
+        {
+          "fold": 4,
+          "settings": {
+            "n_neighbors": 15,
+            "p": 1,
+            "weights": "uniform",
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.37750000000000006,
+          "fixed_accuracy": 0.36,
+          "tuned_accuracy": 0.32
+        },
+        {
+          "fold": 5,
+          "settings": {
+            "n_neighbors": 61,
+            "p": 2,
+            "weights": "distance",
+            "feature_set": "all"
+          },
+          "inner_accuracy": 0.42,
+          "fixed_accuracy": 0.3,
+          "tuned_accuracy": 0.38
+        }
+      ]
+    },
+    "Logistic Regression": {
+      "fixed": {
+        "accuracy": 0.378,
+        "weighted_f1": 0.37803939620012045,
+        "deviation_recall": 0.3874458874458875,
+        "class_recall": [
+          0.35911602209944754,
+          0.35064935064935066,
+          0.42424242424242425
+        ]
+      },
+      "tuned": {
+        "accuracy": 0.354,
+        "weighted_f1": 0.3420509626675367,
+        "deviation_recall": 0.2554112554112554,
+        "class_recall": [
+          0.5248618784530387,
+          0.2077922077922078,
+          0.30303030303030304
+        ]
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "settings": {
+            "C": 0.01,
+            "class_weight": null,
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.3775,
+          "fixed_accuracy": 0.41,
+          "tuned_accuracy": 0.33
+        },
+        {
+          "fold": 2,
+          "settings": {
+            "C": 0.01,
+            "class_weight": null,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.4,
+          "fixed_accuracy": 0.33,
+          "tuned_accuracy": 0.32
+        },
+        {
+          "fold": 3,
+          "settings": {
+            "C": 0.001,
+            "class_weight": null,
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.35749999999999993,
+          "fixed_accuracy": 0.4,
+          "tuned_accuracy": 0.36
+        },
+        {
+          "fold": 4,
+          "settings": {
+            "C": 2,
+            "class_weight": null,
+            "feature_set": "all"
+          },
+          "inner_accuracy": 0.37999999999999995,
+          "fixed_accuracy": 0.36,
+          "tuned_accuracy": 0.37
+        },
+        {
+          "fold": 5,
+          "settings": {
+            "C": 2,
+            "class_weight": null,
+            "feature_set": "all"
+          },
+          "inner_accuracy": 0.41,
+          "fixed_accuracy": 0.39,
+          "tuned_accuracy": 0.39
+        }
+      ]
+    },
+    "Decision Tree": {
+      "fixed": {
+        "accuracy": 0.344,
+        "weighted_f1": 0.3357402459092355,
+        "deviation_recall": 0.39761904761904765,
+        "class_recall": [
+          0.2430939226519337,
+          0.2922077922077922,
+          0.503030303030303
+        ]
+      },
+      "tuned": {
+        "accuracy": 0.318,
+        "weighted_f1": 0.3067165745889982,
+        "deviation_recall": 0.3054112554112554,
+        "class_recall": [
+          0.3314917127071823,
+          0.16233766233766234,
+          0.4484848484848485
+        ]
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "settings": {
+            "class_weight": null,
+            "max_depth": 5,
+            "min_samples_leaf": 5,
+            "feature_set": "all"
+          },
+          "inner_accuracy": 0.4075,
+          "fixed_accuracy": 0.35,
+          "tuned_accuracy": 0.35
+        },
+        {
+          "fold": 2,
+          "settings": {
+            "class_weight": null,
+            "max_depth": 3,
+            "min_samples_leaf": 10,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.4075,
+          "fixed_accuracy": 0.37,
+          "tuned_accuracy": 0.27
+        },
+        {
+          "fold": 3,
+          "settings": {
+            "class_weight": "balanced",
+            "max_depth": 5,
+            "min_samples_leaf": 20,
+            "feature_set": "all"
+          },
+          "inner_accuracy": 0.38249999999999995,
+          "fixed_accuracy": 0.36,
+          "tuned_accuracy": 0.32
+        },
+        {
+          "fold": 4,
+          "settings": {
+            "class_weight": "balanced",
+            "max_depth": 2,
+            "min_samples_leaf": 20,
+            "feature_set": "original"
+          },
+          "inner_accuracy": 0.36750000000000005,
+          "fixed_accuracy": 0.28,
+          "tuned_accuracy": 0.33
+        },
+        {
+          "fold": 5,
+          "settings": {
+            "class_weight": null,
+            "max_depth": 5,
+            "min_samples_leaf": 5,
+            "feature_set": "sensor-focused"
+          },
+          "inner_accuracy": 0.39,
+          "fixed_accuracy": 0.36,
+          "tuned_accuracy": 0.32
+        }
+      ]
+    }
+  },
+  "random_forest_tuned_confusion_matrix": [
+    [
+      79,
+      45,
+      57
+    ],
+    [
+      66,
+      40,
+      48
+    ],
+    [
+      67,
+      39,
+      59
+    ]
+  ]
+}
